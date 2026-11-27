@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/Icono.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Super Guajardo · Panel de Control</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Aplica el tema ANTES de pintar para evitar el destello del tema
+      // equivocado. El default es claro; si el usuario guardo "dark", se
+      // respeta su preferencia.
+      (function () {
+        try {
+          var t = localStorage.getItem("superguajardo_theme");
+          var dark = t === "dark";
+          var el = document.documentElement;
+          el.classList.toggle("dark", dark);
+          el.classList.toggle("light", !dark);
+        } catch (e) {
+          document.documentElement.classList.add("light");
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
